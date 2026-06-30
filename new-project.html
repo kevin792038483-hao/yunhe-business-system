@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>新增项目 - 云荷企业项目经营管理系统</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        .sidebar-item.active { background-color: #2563eb; color: white; }
+        .sidebar-item:not(.active):hover { background-color: #334155; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        /* Input focus transition */
+        .form-input { transition: all 0.2s ease; }
+        /* Error state */
+        .form-input.error { border-color: #ef4444 !important; }
+        /* Error text */
+        .error-text { color: #ef4444; font-size: 0.75rem; margin-top: 0.25rem; display: none; }
+        .error-text.show { display: block; }
+        /* Hide number spinner */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type="number"] { -moz-appearance: textfield; }
+        /* Char count */
+        .char-count { font-size: 0.75rem; color: #94a3b8; text-align: right; margin-top: 2px; }
+        .char-count.warning { color: #eab308; }
+        .char-count.danger { color: #ef4444; }
+        /* Amount preview */
+        .amount-preview { font-size: 0.75rem; color: #3b82f6; margin-top: 2px; min-height: 1.25rem; }
+        .amount-preview.error { color: #ef4444; }
+        /* Step indicator */
+        .step-circle { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; transition: all 0.3s ease; flex-shrink: 0; }
+        .step-active { background-color: #2563eb; color: white; }
+        .step-done { background-color: #22c55e; color: white; }
+        .step-pending { background-color: #e2e8f0; color: #94a3b8; }
+        /* Type hint */
+        .type-hint { font-size: 0.75rem; color: #64748b; margin-top: 0.25rem; min-height: 1.25rem; display: none; }
+        .type-hint.show { display: block; }
+        /* Duration display */
+        .duration-display { font-size: 0.75rem; color: #3b82f6; margin-top: 2px; min-height: 1.25rem; }
+        .duration-display.error { color: #ef4444; }
+        /* Warranty preview */
+        .warranty-preview { font-size: 0.75rem; color: #64748b; margin-top: 2px; min-height: 1.25rem; }
+        /* Summary bar */
+        .summary-bar { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.5rem; }
+        /* Template button */
+        .template-btn { font-size: 0.75rem; padding: 0.25rem 0.75rem; border: 1px solid #e2e8f0; border-radius: 9999px; color: #64748b; cursor: pointer; transition: all 0.15s ease; background: white; }
+        .template-btn:hover { border-color: #3b82f6; color: #3b82f6; background: #eff6ff; }
+        /* Step arrow */
+        .step-arrow { color: #cbd5e1; font-size: 0.75rem; }
+    </style>
+</head>
+<body class="bg-slate-100 flex h-screen overflow-hidden">
+<!-- 侧边栏 -->
+<aside class="w-60 bg-[#1e293b] text-slate-300 flex flex-col flex-none">
+<div class="p-6 flex items-center gap-3 text-white">
+<iconify-icon class="text-2xl text-blue-500" icon="lucide:cloud-lightning"></iconify-icon>
+<span class="font-bold text-lg tracking-tight">云荷经营管理</span>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="dashboard.html">
+<iconify-icon icon="lucide:layout-dashboard"></iconify-icon>
+<span>经营驾驶舱</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="projects.html">
+<iconify-icon icon="lucide:folder-kanban"></iconify-icon>
+<span>项目总台</span>
+</a>
+<a class="sidebar-item active flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="new-project.html">
+<iconify-icon icon="lucide:plus-circle"></iconify-icon>
+<span>新增项目</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="project-detail.html">
+<iconify-icon icon="lucide:file-text"></iconify-icon>
+<span>项目详情</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="ledger.html">
+<iconify-icon icon="lucide:receipt"></iconify-icon>
+<span>款项台账</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="documents.html">
+<iconify-icon icon="lucide:folder-open"></iconify-icon>
+<span>资料库</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="risks.html">
+<iconify-icon icon="lucide:alert-triangle"></iconify-icon>
+<span>风险提醒</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-700 mt-auto">
+<div class="text-xs text-slate-500">版本 v2.4.0</div>
+</div>
+</aside>
+<!-- 主内容区 -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- 顶部导航 -->
+<header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 flex-none shadow-sm">
+<div class="flex items-center flex-1">
+<div class="relative w-96">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+<iconify-icon icon="lucide:search"></iconify-icon>
+</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 border-none rounded-full text-sm focus:ring-2 focus:ring-blue-500 outline-none" placeholder="搜索项目、合同或资料..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative cursor-pointer">
+<iconify-icon class="text-xl text-slate-600" icon="lucide:bell"></iconify-icon>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right">
+<div class="text-sm font-medium text-slate-700 group-hover:text-blue-600 transition-colors">王管理</div>
+<div class="text-xs text-slate-500">经营部负责人</div>
+</div>
+<img alt="Admin Avatar" class="w-9 h-9 rounded-full border border-slate-200" src="https://modao.cc/agent-py/media/generated_images/2026-06-30/2395d9532bd743adab71064bc2eaa1da.jpg"/>
+<iconify-icon class="text-slate-400" icon="lucide:chevron-down"></iconify-icon>
+</div>
+</div>
+</header>
+<!-- 内容区域滚动区 -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<!-- 页面标题区 -->
+<div>
+<h1 class="text-2xl font-bold text-slate-800">新增项目</h1>
+<p class="text-slate-500 text-sm mt-1">填写项目信息，创建新项目到系统中</p>
+</div>
+<!-- 全局上下文信息条 -->
+<div class="bg-blue-50 border border-blue-100 rounded-xl px-5 py-3 flex items-center gap-2 text-sm text-blue-700">
+<iconify-icon class="text-blue-500 flex-none" icon="lucide:info"></iconify-icon>
+<span>项目编号将自动生成（<strong id="projectCodeDisplay">PRJ-2026-001</strong>），创建人：王管理，创建时间：2026-06-30 00:36</span>
+</div>
+<!-- 步骤指示器 -->
+<div class="flex items-center gap-3 py-3">
+<div class="flex items-center gap-2">
+<div class="step-circle step-active">1</div>
+<span class="text-sm font-medium text-slate-700">基本信息填写</span>
+</div>
+<span class="step-arrow"><iconify-icon icon="lucide:chevron-right"></iconify-icon></span>
+<div class="flex items-center gap-2">
+<div class="step-circle step-pending">2</div>
+<span class="text-sm text-slate-400">金额与资料</span>
+</div>
+<span class="step-arrow"><iconify-icon icon="lucide:chevron-right"></iconify-icon></span>
+<div class="flex items-center gap-2">
+<div class="step-circle step-pending">3</div>
+<span class="text-sm text-slate-400">确认提交</span>
+</div>
+</div>
+<!-- 表单区域 -->
+<div class="space-y-6">
+<!-- 区域一：基本信息 -->
+<div class="bg-white rounded-xl shadow-sm p-6">
+<h3 class="text-lg font-bold text-slate-800 mb-6 flex items-center gap-2">
+<iconify-icon class="text-blue-500" icon="lucide:info"></iconify-icon>
+基本信息
+</h3>
+<!-- 子区域A：项目标识 -->
+<div>
+<h4 class="text-sm font-medium text-slate-500 mb-4 flex items-center gap-2">
+<iconify-icon class="text-slate-400" icon="lucide:tag"></iconify-icon>
+项目标识
+</h4>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="space-y-1.5">
+<label class="block text-sm font-medium text-slate-700" for="projectName">
+项目名称 <span class="text-red-500">*</span>
+</label>
+<input class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none form-input" id="projectName" maxlength="50" oninput="updateCharCount()" placeholder="请输入项目名称" type="text"/>
+<div class="char-count" id="charCount">0/50</div>
+<div class="error-text" id="projectNameError">请输入项目名称</div>
+</div>
+<div class="space-y-1.5">
+<label class="block text-sm font-medium text-slate-700" for="customerName">
+客户名称 <span class="text-red-500">*</span>
+</label>
+<select class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none form-input" id="customerName">
+<option value="">请选择客户</option>
+<option>中石化</option>
+<option>中石油</option>
+<option>高速集团</option>
+<option>城投集团</option>
+<option>其他</option>
+<option disabled="" value="">──────────────────</option>
+<option disabled="" style="color:#94a3b8;font-size:0.75rem;" value="">━ 快速新建客户 ━</option>
+<option>XX石化</option>
+<option>XX交投</option>
+<option>XX建工</option>
+</select>
+<div class="error-text" id="customerNameError">请选择客户名称</div>
+</div>
+<div class="space-y-1.5">
+<label class="block text-sm font-medium text-slate-700" for="projectType">
+项目类型 <span class="text-red-500">*</span>
+</label>
+<select class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none form-input" id="projectType" onchange="updateTypeHint()">
+<option value="">请选择类型</option>
+<option value="广告标识">广告标识</option>
+<option value="加油站改造">加油站改造</option>
+<option value="服务区改造">服务区改造</option>
+</select>
+<div class="type-hint" id="typeHint"></div>
+<div class="error-text" id="projectTypeError">请选择项目类型</div>
+</div>
+<div class="space-y-1.5">
+<label class="block text-sm font-medium text-slate-700" for="projectStage">
+项目阶段 <span class="text-red-500">*</span>
+</label>
+<select class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none form-input" id="projectStage">
+<option value="">请选择阶段</option>
+<option>意向</option>
+<option>报价中</option>
+</select>
+<div class="error-text" id="projectStageError">请选择项目阶段</div>
+</div>
+</div>
+</div>
+<!-- 分隔线 -->
+<div class="border-t border-slate-200 my-6"></div>
+<!-- 子区域B：项目团队与工期 -->
+<div>
+<h4 class="text-sm font-medium text-slate-500 mb-4 flex items-center gap-2">
+<iconify-icon class="text-slate-400" icon="lucide:users"></iconify-icon>
+项目团队与工期
+</h4>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="space-y-1.5">
+<label class="block text-sm font-medium text-slate-700" for="projectManager">
+项目经理 <span class="text-red-500">*</span>
+</label>
+<select class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none form-input" id="projectManager">
+<option value="">请选择项目经理</option>
+<option value="张明">张明(高级项目经理)</option>
+<option value="李华">李华(项目经理)</option>
+<option value="王强">王强(项目经理)</option>
+<option value="刘芳">刘芳(高级项目经理)</option>
+<option value="赵工">赵工(施工主管)</option>
+<option value="孙丽">孙丽(项目助理)</option>
+</select>
+<div class="error-text" id="projectManagerError">请选择项目经理</div>
+</div>
+<div class="space-y-3">
+<div class="space-y-1.5">
+<label class="block text-sm font-medium text-slate-700" for="startDate">开工日期</label>
+<input class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none form-input" id="startDate" onchange="updateDuration()" type="date"/>
+</div>
+<div class="space-y-1.5">
+<label class="block text-sm font-medium text-slate-700" for="endDate">计划完工日期 <span class="text-red-500">*</span></label>
+<input class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none form-input" id="endDate" onchange="updateDuration()" type="date"/>
+<div class="duration-display" id="durationDisplay">工期预估：30天</div>
+<div class="error-text" id="dateError">完工日期不能早于开工日期</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 区域二：金额信息 -->
+<div class="bg-white rounded-xl shadow-sm p-6">
+<h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+<iconify-icon class="text-blue-500" icon="lucide:wallet"></iconify-icon>
+金额信息
+</h3>
+<!-- 辅助功能条 -->
+<div class="summary-bar px-4 py-2.5 mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
+<span>合同总额预估 <strong id="summaryContract">¥0</strong></span>
+<span class="text-slate-300 hidden sm:inline">|</span>
+<span>质保金 <strong id="summaryWarranty">¥0</strong></span>
+<span class="text-slate-300 hidden sm:inline">|</span>
+<span>工期 <strong id="summaryDurationLabel">0天</strong></span>
+</div>
+<p class="text-sm text-slate-400 mb-4">可选填，可后续补充</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="space-y-1.5">
+<label class="block text-sm font-medium text-slate-700" for="quoteAmount">报价金额（元）</label>
+<input class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none form-input" id="quoteAmount" onfocus="this.select()" oninput="updateAmountPreviews()" placeholder="请输入报价金额（元）" type="number"/>
+<div class="amount-preview" id="quoteAmountPreview"></div>
+</div>
+<div class="space-y-1.5">
+<label class="block text-sm font-medium text-slate-700" for="contractAmount">合同金额（元）</label>
+<input class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none form-input" id="contractAmount" onfocus="this.select()" oninput="updateAmountPreviews()" placeholder="请输入合同金额（元）" type="number"/>
+<div class="amount-preview" id="contractAmountPreview"></div>
+<div class="warranty-preview" id="warrantyPreview"></div>
+</div>
+<div class="space-y-1.5">
+<label class="block text-sm font-medium text-slate-700" for="warrantyRate">质保金比例(%)</label>
+<input class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none form-input" id="warrantyRate" onfocus="this.select()" oninput="updateAmountPreviews()" placeholder="质保金比例" type="number" value="5"/>
+</div>
+<div class="space-y-1.5">
+<label class="block text-sm font-medium text-slate-700" for="warrantyDate">质保到期日</label>
+<input class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none form-input" id="warrantyDate" type="date"/>
+</div>
+</div>
+</div>
+<!-- 区域三：备注 -->
+<div class="bg-white rounded-xl shadow-sm p-6">
+<h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+<iconify-icon class="text-blue-500" icon="lucide:file-text"></iconify-icon>
+备注
+</h3>
+<!-- 常用备注模板 -->
+<div class="mb-4">
+<span class="text-xs text-slate-500 mr-2">常用模板：</span>
+<div class="inline-flex flex-wrap gap-2 mt-1">
+<button class="template-btn" onclick="applyRemarkTemplate('customer')" type="button">客户新项目跟进</button>
+<button class="template-btn" onclick="applyRemarkTemplate('existing')" type="button">存量项目补充</button>
+<button class="template-btn" onclick="applyRemarkTemplate('urgent')" type="button">紧急项目</button>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="block text-sm font-medium text-slate-700" for="remarks">备注</label>
+<textarea class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none form-input" id="remarks" placeholder="请输入项目备注信息..." rows="3"></textarea>
+</div>
+</div>
+<!-- 表单底部操作栏 -->
+<div class="flex justify-end gap-3 py-4">
+<a class="px-6 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-600 hover:bg-slate-50 transition-colors" href="projects.html">取消</a>
+<button class="px-6 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-600 hover:bg-slate-50 transition-colors font-medium" onclick="saveAndContinue()">保存并继续添加</button>
+<button class="px-6 py-2.5 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition-colors shadow-sm font-medium" onclick="validateAndSave()">保存</button>
+</div>
+</div>
+</div>
+</main>
+<script>
+// ====== 初始化 ======
+var projectCode = 'PRJ-2026-' + String(Math.floor(Math.random() * 900 + 100)).padStart(3, '0');
+document.getElementById('projectCodeDisplay').textContent = projectCode;
+
+// 设置日期默认值
+var today = new Date();
+var yyyy = today.getFullYear();
+var mm = String(today.getMonth() + 1).padStart(2, '0');
+var dd = String(today.getDate()).padStart(2, '0');
+var todayStr = yyyy + '-' + mm + '-' + dd;
+document.getElementById('startDate').value = todayStr;
+
+var future = new Date(today);
+future.setDate(future.getDate() + 30);
+var fyyyy = future.getFullYear();
+var fmm = String(future.getMonth() + 1).padStart(2, '0');
+var fdd = String(future.getDate()).padStart(2, '0');
+var futureStr = fyyyy + '-' + fmm + '-' + fdd;
+document.getElementById('endDate').value = futureStr;
+
+// 初始计算
+updateCharCount();
+updateDuration();
+updateAmountPreviews();
+
+// ====== 字数统计 ======
+function updateCharCount() {
+    var el = document.getElementById('projectName');
+    var count = el.value.length;
+    var display = document.getElementById('charCount');
+    display.textContent = count + '/50';
+    display.className = 'char-count';
+    if (count > 45) display.className = 'char-count danger';
+    else if (count > 35) display.className = 'char-count warning';
+}
+
+// ====== 项目类型提示 ======
+var typeHints = {
+    '广告标识': '💡 通常工期 7-15 天，质保金比例常为 3%',
+    '加油站改造': '💡 通常工期 15-45 天，质保金比例常为 5%',
+    '服务区改造': '💡 通常工期 30-90 天，质保金比例常为 5%'
+};
+
+function updateTypeHint() {
+    var val = document.getElementById('projectType').value;
+    var hint = document.getElementById('typeHint');
+    if (val && typeHints[val]) {
+        hint.textContent = typeHints[val];
+        hint.className = 'type-hint show';
+    } else {
+        hint.className = 'type-hint';
+    }
+}
+
+// ====== 日期与工期计算 ======
+function updateDuration() {
+    var startVal = document.getElementById('startDate').value;
+    var endVal = document.getElementById('endDate').value;
+    var display = document.getElementById('durationDisplay');
+    var dateError = document.getElementById('dateError');
+
+    if (!startVal || !endVal) {
+        display.textContent = '';
+        dateError.className = 'error-text';
+        updateSummaryDuration(0);
+        return;
+    }
+
+    var start = new Date(startVal);
+    var end = new Date(endVal);
+    var diff = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+
+    if (diff < 0) {
+        display.className = 'duration-display error';
+        display.textContent = '⚠ 完工日期不能早于开工日期';
+        dateError.className = 'error-text show';
+        updateSummaryDuration(0);
+    } else {
+        display.className = 'duration-display';
+        display.textContent = '工期预估：' + diff + '天';
+        dateError.className = 'error-text';
+        updateSummaryDuration(diff);
+    }
+}
+
+function updateSummaryDuration(days) {
+    document.getElementById('summaryDurationLabel').textContent = days + '天';
+}
+
+// ====== 金额格式化与预览 ======
+function formatAmount(val) {
+    if (!val || isNaN(val)) return '¥0';
+    var num = parseFloat(val);
+    if (num >= 10000) {
+        return '≈ ' + (num / 10000).toFixed(1) + ' 万元';
+    }
+    return '¥' + num.toLocaleString();
+}
+
+function updateAmountPreviews() {
+    var quote = document.getElementById('quoteAmount').value;
+    var contract = document.getElementById('contractAmount').value;
+    var rate = parseFloat(document.getElementById('warrantyRate').value) || 0;
+
+    // 报价预览
+    document.getElementById('quoteAmountPreview').textContent = quote ? formatAmount(quote) : '';
+
+    // 合同预览
+    var contractPreview = document.getElementById('contractAmountPreview');
+    contractPreview.textContent = contract ? formatAmount(contract) : '';
+
+    // 质保金预览
+    var warrantyPreview = document.getElementById('warrantyPreview');
+    if (contract && rate > 0) {
+        var warrantyAmt = (parseFloat(contract) * rate / 100);
+        warrantyPreview.textContent = '质保金：¥' + warrantyAmt.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '（按 ' + rate + '% 计算）';
+    } else {
+        warrantyPreview.textContent = '';
+    }
+
+    // 更新摘要条
+    var contractNum = parseFloat(contract) || 0;
+    var warrantyNum = contractNum * rate / 100;
+    document.getElementById('summaryContract').textContent = formatAmount(contract);
+    document.getElementById('summaryWarranty').textContent = contract ? ('¥' + warrantyNum.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})) : '¥0';
+}
+
+// ====== 备注模板 ======
+function applyRemarkTemplate(type) {
+    var texts = {
+        'customer': '根据客户需求跟进项目，待后续补充报价和合同信息。',
+        'existing': '存量项目补充录入，关联已有客户关系。',
+        'urgent': '项目时间紧迫，需加快审批流程，请优先处理。'
+    };
+    document.getElementById('remarks').value = texts[type] || '';
+}
+
+// ====== 表单验证 ======
+function validateForm() {
+    var errors = [];
+    var firstError = null;
+
+    // 清除所有旧错误
+    document.querySelectorAll('.form-input.error').forEach(function(el) {
+        el.classList.remove('error');
+    });
+    document.querySelectorAll('.error-text.show').forEach(function(el) {
+        el.classList.remove('show');
+    });
+
+    // 1. 项目名称
+    var nameEl = document.getElementById('projectName');
+    var nameVal = nameEl.value.trim();
+    if (!nameVal) {
+        nameEl.classList.add('error');
+        document.getElementById('projectNameError').classList.add('show');
+        errors.push('项目名称不能为空');
+        if (!firstError) firstError = nameEl;
+    } else if (nameVal.length > 50) {
+        nameEl.classList.add('error');
+        document.getElementById('projectNameError').textContent = '项目名称不能超过50个字符';
+        document.getElementById('projectNameError').classList.add('show');
+        errors.push('项目名称不能超过50个字符');
+        if (!firstError) firstError = nameEl;
+    }
+
+    // 2. 客户名称
+    var custEl = document.getElementById('customerName');
+    if (!custEl.value) {
+        custEl.classList.add('error');
+        document.getElementById('customerNameError').classList.add('show');
+        errors.push('请选择客户名称');
+        if (!firstError) firstError = custEl;
+    }
+
+    // 3. 项目类型
+    var typeEl = document.getElementById('projectType');
+    if (!typeEl.value) {
+        typeEl.classList.add('error');
+        document.getElementById('projectTypeError').classList.add('show');
+        errors.push('请选择项目类型');
+        if (!firstError) firstError = typeEl;
+    }
+
+    // 4. 项目阶段
+    var stageEl = document.getElementById('projectStage');
+    if (!stageEl.value) {
+        stageEl.classList.add('error');
+        document.getElementById('projectStageError').classList.add('show');
+        errors.push('请选择项目阶段');
+        if (!firstError) firstError = stageEl;
+    }
+
+    // 5. 项目经理
+    var pmEl = document.getElementById('projectManager');
+    if (!pmEl.value) {
+        pmEl.classList.add('error');
+        document.getElementById('projectManagerError').classList.add('show');
+        errors.push('请选择项目经理');
+        if (!firstError) firstError = pmEl;
+    }
+
+    // 6. 日期逻辑
+    var startVal = document.getElementById('startDate').value;
+    var endVal = document.getElementById('endDate').value;
+    if (startVal && endVal) {
+        var startD = new Date(startVal);
+        var endD = new Date(endVal);
+        if (endD < startD) {
+            document.getElementById('endDate').classList.add('error');
+            document.getElementById('dateError').classList.add('show');
+            errors.push('完工日期不能早于开工日期');
+            if (!firstError) firstError = document.getElementById('endDate');
+        }
+    }
+
+    // 滚动到第一个错误
+    if (firstError) {
+        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstError.focus();
+    }
+
+    return errors;
+}
+
+// ====== 保存操作 ======
+function validateAndSave() {
+    var errors = validateForm();
+    if (errors.length > 0) {
+        alert('请修正以下错误：\n\n- ' + errors.join('\n- '));
+        return;
+    }
+
+    var code = document.getElementById('projectCodeDisplay').textContent;
+    alert('项目创建成功！\n项目编号：' + code);
+    window.location.href = 'projects.html';
+}
+
+function saveAndContinue() {
+    var errors = validateForm();
+    if (errors.length > 0) {
+        alert('请修正以下错误：\n\n- ' + errors.join('\n- '));
+        return;
+    }
+
+    var code = document.getElementById('projectCodeDisplay').textContent;
+    alert('项目创建成功！即将清空表单继续新增');
+
+    // 重置表单（不清空编号）
+    document.getElementById('projectName').value = '';
+    document.getElementById('customerName').value = '';
+    document.getElementById('projectType').value = '';
+    document.getElementById('projectStage').value = '';
+    document.getElementById('projectManager').value = '';
+    document.getElementById('remarks').value = '';
+    document.getElementById('quoteAmount').value = '';
+    document.getElementById('contractAmount').value = '';
+    document.getElementById('warrantyRate').value = '5';
+    document.getElementById('warrantyDate').value = '';
+
+    // 重置日期为默认
+    document.getElementById('startDate').value = todayStr;
+    document.getElementById('endDate').value = futureStr;
+
+    // 清除错误状态
+    document.querySelectorAll('.form-input.error').forEach(function(el) {
+        el.classList.remove('error');
+    });
+    document.querySelectorAll('.error-text.show').forEach(function(el) {
+        el.classList.remove('show');
+    });
+
+    // 重置显示
+    updateCharCount();
+    updateDuration();
+    updateAmountPreviews();
+    document.getElementById('typeHint').className = 'type-hint';
+
+    // 滚动到顶部
+    document.querySelector('.flex-1.overflow-y-auto').scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

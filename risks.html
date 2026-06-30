@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>风险提醒 - 云荷企业项目经营管理系统</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        .sidebar-item.active { background-color: #2563eb; color: white; }
+        .sidebar-item:not(.active):hover { background-color: #334155; }
+    </style>
+</head>
+<body class="bg-slate-100 flex h-screen overflow-hidden">
+<!-- 侧边栏 -->
+<aside class="w-60 bg-[#1e293b] text-slate-300 flex flex-col flex-none">
+<div class="p-6 flex items-center gap-3 text-white">
+<iconify-icon class="text-2xl text-blue-500" icon="lucide:cloud-lightning"></iconify-icon>
+<span class="font-bold text-lg tracking-tight">云荷经营管理</span>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="dashboard.html">
+<iconify-icon icon="lucide:layout-dashboard"></iconify-icon>
+<span>经营驾驶舱</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="projects.html">
+<iconify-icon icon="lucide:folder-kanban"></iconify-icon>
+<span>项目总台</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="project-detail.html">
+<iconify-icon icon="lucide:file-text"></iconify-icon>
+<span>项目详情</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="ledger.html">
+<iconify-icon icon="lucide:receipt"></iconify-icon>
+<span>款项台账</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="documents.html">
+<iconify-icon icon="lucide:folder-open"></iconify-icon>
+<span>资料库</span>
+</a>
+<a class="sidebar-item active flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="risks.html">
+<iconify-icon icon="lucide:alert-triangle"></iconify-icon>
+<span>风险提醒</span>
+</a>
+</nav>
+</aside>
+<!-- 主内容区 -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- 顶部导航 -->
+<header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 flex-none shadow-sm">
+<div class="flex items-center flex-1">
+<h1 class="text-xl font-bold text-slate-800">风险提醒中心</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1 text-xs text-slate-400">
+<span class="w-2 h-2 rounded-full bg-red-500"></span> 红色预警：3项
+                    <span class="ml-2 w-2 h-2 rounded-full bg-orange-400"></span> 黄色预警：5项
+                </div>
+</div>
+</header>
+<!-- 内容区域 -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<!-- 汇总统计 -->
+<div class="flex gap-6">
+<div class="flex-1 bg-red-50 border border-red-100 p-4 rounded-xl flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center flex-none">
+<iconify-icon class="text-2xl" icon="lucide:alert-circle"></iconify-icon>
+</div>
+<div>
+<p class="text-sm font-bold text-red-700">红色预警 (高风险)</p>
+<p class="text-2xl font-black text-red-800">3 <span class="text-xs font-normal">项待处��</span></p>
+</div>
+</div>
+<div class="flex-1 bg-orange-50 border border-orange-100 p-4 rounded-xl flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center flex-none">
+<iconify-icon class="text-2xl" icon="lucide:alert-triangle"></iconify-icon>
+</div>
+<div>
+<p class="text-sm font-bold text-orange-700">黄色预警 (中风险)</p>
+<p class="text-2xl font-black text-orange-800">5 <span class="text-xs font-normal">项待观察</span></p>
+</div>
+</div>
+<div class="flex-1 bg-green-50 border border-green-100 p-4 rounded-xl flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center flex-none">
+<iconify-icon class="text-2xl" icon="lucide:shield-check"></iconify-icon>
+</div>
+<div>
+<p class="text-sm font-bold text-green-700">正常项目</p>
+<p class="text-2xl font-black text-green-800">18 <span class="text-xs font-normal">项平稳运行</span></p>
+</div>
+</div>
+</div>
+<!-- 筛选栏 -->
+<div class="bg-white p-4 rounded-xl shadow-sm flex flex-wrap gap-4 items-end">
+<div class="space-y-1">
+<label class="text-xs text-slate-400 font-medium">风险等级</label>
+<select class="block w-40 text-sm border-slate-200 rounded focus:ring-blue-500">
+<option>全部等级</option>
+<option class="text-red-600">红色预警</option>
+<option class="text-orange-500">黄色预警</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-xs text-slate-400 font-medium">风险类型</label>
+<select class="block w-40 text-sm border-slate-200 rounded focus:ring-blue-500">
+<option>全部类型</option>
+<option>进度风险</option>
+<option>成本风险</option>
+<option>回款风险</option>
+<option>资料风险</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-xs text-slate-400 font-medium">负责人</label>
+<select class="block w-40 text-sm border-slate-200 rounded focus:ring-blue-500">
+<option>全部负责人</option>
+<option>张明</option>
+<option>李华</option>
+</select>
+</div>
+<button class="ml-auto px-6 py-2 bg-slate-800 text-white rounded text-sm font-medium hover:bg-slate-700">批量忽略</button>
+</div>
+<!-- 风险列表 -->
+<div class="grid grid-cols-1 gap-4 pb-10">
+<!-- 风险项卡片 -->
+<div class="bg-white rounded-xl shadow-sm border-l-4 border-red-500 overflow-hidden flex group hover:shadow-md transition-shadow">
+<div class="p-6 flex-1">
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-0.5 bg-red-100 text-red-600 text-[10px] font-bold rounded">进度风险</span>
+<span class="text-[10px] text-slate-400">提出时间：2026-07-01</span>
+</div>
+<h4 class="text-base font-bold text-slate-800 mb-2 truncate">XX加油站工程进度滞后30天</h4>
+<p class="text-xs text-slate-500 leading-relaxed mb-4">
+                            合同约定7月15日完工，目前由于现场设备调试延误，仅完成80%。预计将造成违约风险。
+                        </p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="text-[10px] text-slate-400">关联项目：<a class="text-blue-600 hover:underline font-medium" href="project-detail.html">XX加油站形象改造</a></span>
+<span class="text-[10px] text-slate-400">责任人：<span class="text-slate-700 font-medium">张明</span></span>
+</div>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1 bg-blue-600 text-white rounded text-[10px]">立即处理</button>
+<button class="px-3 py-1 bg-slate-100 text-slate-600 rounded text-[10px]">忽略</button>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-xl shadow-sm border-l-4 border-red-500 overflow-hidden flex group hover:shadow-md transition-shadow">
+<div class="p-6 flex-1">
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-0.5 bg-red-100 text-red-600 text-[10px] font-bold rounded">资料风险</span>
+<span class="text-[10px] text-slate-400">提出时间：2026-07-02</span>
+</div>
+<h4 class="text-base font-bold text-slate-800 mb-2 truncate">XX服务区公共区域改造验收单缺失</h4>
+<p class="text-xs text-slate-500 leading-relaxed mb-4">
+                            验收环节已过去14天，系统仍未上传验收单，导致结算流程无法启动，影响本月回款指标。
+                        </p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="text-[10px] text-slate-400">关联项目：<span class="text-slate-700 font-medium">XX服务区公共区域改造</span></span>
+<span class="text-[10px] text-slate-400">责任人：<span class="text-slate-700 font-medium">李华</span></span>
+</div>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1 bg-blue-600 text-white rounded text-[10px]">立即处理</button>
+<button class="px-3 py-1 bg-slate-100 text-slate-600 rounded text-[10px]">忽略</button>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-xl shadow-sm border-l-4 border-orange-400 overflow-hidden flex group hover:shadow-md transition-shadow">
+<div class="p-6 flex-1">
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-0.5 bg-orange-100 text-orange-600 text-[10px] font-bold rounded">成本风险</span>
+<span class="text-[10px] text-slate-400">提出时间：2026-06-20</span>
+</div>
+<h4 class="text-base font-bold text-slate-800 mb-2 truncate">XX广告牌项目成本超预算15%</h4>
+<p class="text-xs text-slate-500 leading-relaxed mb-4">
+                            预算¥75万，已支出¥86.3万。主要原因为原材料价格波动及施工过程中发生的非合同内变更。
+                        </p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="text-[10px] text-slate-400">关联项目：<span class="text-slate-700 font-medium">XX城市广场广告牌</span></span>
+<span class="text-[10px] text-slate-400">责任人：<span class="text-slate-700 font-medium">王强</span></span>
+</div>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1 bg-blue-600 text-white rounded text-[10px]">立即处理</button>
+<button class="px-3 py-1 bg-slate-100 text-slate-600 rounded text-[10px]">忽略</button>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-xl shadow-sm border-l-4 border-orange-400 overflow-hidden flex group hover:shadow-md transition-shadow">
+<div class="p-6 flex-1">
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-0.5 bg-orange-100 text-orange-600 text-[10px] font-bold rounded">回款风险</span>
+<span class="text-[10px] text-slate-400">提出时间：2026-07-05</span>
+</div>
+<h4 class="text-base font-bold text-slate-800 mb-2 truncate">XX高速服务区标识系统逾期未回款</h4>
+<p class="text-xs text-slate-500 leading-relaxed mb-4">
+                            应于6月30日前回款¥48.2万，至今未到账。已联系对方财务，对方反馈正在走请款流程。
+                        </p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="text-[10px] text-slate-400">关联项目：<span class="text-slate-700 font-medium">XX高速服务区标识系统</span></span>
+<span class="text-[10px] text-slate-400">责任人：<span class="text-slate-700 font-medium">刘芳</span></span>
+</div>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1 bg-blue-600 text-white rounded text-[10px]">立即处理</button>
+<button class="px-3 py-1 bg-slate-100 text-slate-600 rounded text-[10px]">忽略</button>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-xl shadow-sm border-l-4 border-orange-400 overflow-hidden flex group hover:shadow-md transition-shadow">
+<div class="p-6 flex-1">
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-0.5 bg-orange-100 text-orange-600 text-[10px] font-bold rounded">质保风险</span>
+<span class="text-[10px] text-slate-400">提出时间：2026-07-01</span>
+</div>
+<h4 class="text-base font-bold text-slate-800 mb-2 truncate">XX加油站罩棚改造质保金即将到期</h4>
+<p class="text-xs text-slate-500 leading-relaxed mb-4">
+                            质保金¥16万将于2027-03-20到期。提醒经营部提前准备质保金释放手续及现场巡检。
+                        </p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="text-[10px] text-slate-400">关联项目：<span class="text-slate-700 font-medium">XX加油站罩棚改造</span></span>
+<span class="text-[10px] text-slate-400">责任人：<span class="text-slate-700 font-medium">张明</span></span>
+</div>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1 bg-blue-600 text-white rounded text-[10px]">立即处理</button>
+<button class="px-3 py-1 bg-slate-100 text-slate-600 rounded text-[10px]">忽略</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body>
+</html>

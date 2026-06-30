@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>款项台账 - 云荷企业项目经营管理系统</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        .sidebar-item.active { background-color: #2563eb; color: white; }
+        .sidebar-item:not(.active):hover { background-color: #334155; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-slate-100 flex h-screen overflow-hidden">
+<!-- 侧边栏 -->
+<aside class="w-60 bg-[#1e293b] text-slate-300 flex flex-col flex-none">
+<div class="p-6 flex items-center gap-3 text-white">
+<iconify-icon class="text-2xl text-blue-500" icon="lucide:cloud-lightning"></iconify-icon>
+<span class="font-bold text-lg tracking-tight">云荷经营管理</span>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="dashboard.html">
+<iconify-icon icon="lucide:layout-dashboard"></iconify-icon>
+<span>经营驾驶舱</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="projects.html">
+<iconify-icon icon="lucide:folder-kanban"></iconify-icon>
+<span>项目总台</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="project-detail.html">
+<iconify-icon icon="lucide:file-text"></iconify-icon>
+<span>项目详情</span>
+</a>
+<a class="sidebar-item active flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="ledger.html">
+<iconify-icon icon="lucide:receipt"></iconify-icon>
+<span>款项台账</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="documents.html">
+<iconify-icon icon="lucide:folder-open"></iconify-icon>
+<span>资料库</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="risks.html">
+<iconify-icon icon="lucide:alert-triangle"></iconify-icon>
+<span>风险提醒</span>
+</a>
+</nav>
+</aside>
+<!-- 主内容区 -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- 顶部导航 -->
+<header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 flex-none shadow-sm">
+<div class="flex items-center flex-1">
+<h1 class="text-xl font-bold text-slate-800">款项台账</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-4 py-2 bg-slate-800 text-white rounded text-sm flex items-center gap-2">
+<iconify-icon icon="lucide:download"></iconify-icon>
+                    导出台账
+                </button>
+</div>
+</header>
+<!-- 内容区域 -->
+<div class="flex-1 overflow-y-auto p-6 space-y-4">
+<!-- 汇总统计 -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-white p-5 rounded-xl shadow-sm border-t-4 border-blue-500">
+<p class="text-xs text-slate-500 mb-1">合同总额 (含变更)</p>
+<p class="text-xl font-bold text-slate-700">¥5,836.2万</p>
+</div>
+<div class="bg-white p-5 rounded-xl shadow-sm border-t-4 border-slate-400">
+<p class="text-xs text-slate-500 mb-1 text-slate-700 font-medium">累计结算总��</p>
+<p class="text-xl font-bold text-slate-700">¥5,520.8万</p>
+</div>
+<div class="bg-white p-5 rounded-xl shadow-sm border-t-4 border-orange-500">
+<p class="text-xs text-slate-500 mb-1 text-orange-600 font-medium">未回款总额</p>
+<p class="text-xl font-bold text-orange-600">¥1,286.5万</p>
+</div>
+<div class="bg-white p-5 rounded-xl shadow-sm border-t-4 border-blue-400">
+<p class="text-xs text-slate-500 mb-1 text-blue-600 font-medium">质保金总额</p>
+<p class="text-xl font-bold text-blue-600">¥347.9万</p>
+</div>
+</div>
+<!-- 筛选栏 -->
+<div class="bg-white p-4 rounded-xl shadow-sm grid grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="space-y-1">
+<label class="text-xs text-slate-400 font-medium">按客户</label>
+<select class="w-full text-sm border-slate-200 rounded focus:ring-blue-500">
+<option>全部客户</option>
+<option>中石化</option>
+<option>高速集团</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-xs text-slate-400 font-medium">项目搜索</label>
+<input class="w-full text-sm border-slate-200 rounded focus:ring-blue-500" placeholder="输入项目名或编号..." type="text"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs text-slate-400 font-medium">财务状态</label>
+<select class="w-full text-sm border-slate-200 rounded focus:ring-blue-500">
+<option>全部状态</option>
+<option>待回款</option>
+<option>已完结</option>
+</select>
+</div>
+<div class="space-y-1 text-right flex items-end justify-end">
+<button class="px-6 py-2 bg-blue-600 text-white rounded text-sm font-medium hover:bg-blue-700">查询</button>
+<button class="ml-2 px-6 py-2 border border-slate-200 rounded text-sm font-medium text-slate-600">重置</button>
+</div>
+</div>
+<!-- 台账表格 -->
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs whitespace-nowrap">
+<thead class="bg-slate-50 text-slate-500 border-b border-slate-200 uppercase tracking-wider">
+<tr>
+<th class="px-4 py-4 font-bold">项目名称</th>
+<th class="px-4 py-4 font-bold">合同编号</th>
+<th class="px-4 py-4 font-bold text-right">合同总额</th>
+<th class="px-4 py-4 font-bold text-right">结算金额</th>
+<th class="px-4 py-4 font-bold text-right">累计开票</th>
+<th class="px-4 py-4 font-bold text-right">累计回款</th>
+<th class="px-4 py-4 font-bold text-right">未回款</th>
+<th class="px-4 py-4 font-bold text-right">质保金额</th>
+<th class="px-4 py-4 font-bold text-center">质保到期日</th>
+<th class="px-4 py-4 font-bold text-center">财务状态</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50">
+<td class="px-4 py-4 font-bold text-slate-800">XX加油站形象改造</td>
+<td class="px-4 py-4 text-slate-500">HT-2026-001</td>
+<td class="px-4 py-4 text-right">¥615.0万</td>
+<td class="px-4 py-4 text-right">¥615.0万</td>
+<td class="px-4 py-4 text-right">¥580.0万</td>
+<td class="px-4 py-4 text-right font-bold text-green-600">¥420.0万</td>
+<td class="px-4 py-4 text-right font-bold text-orange-600">¥166.0万</td>
+<td class="px-4 py-4 text-right">¥29.0万</td>
+<td class="px-4 py-4 text-center text-slate-500">2027-08-30</td>
+<td class="px-4 py-4 text-center"><span class="px-2 py-0.5 bg-orange-100 text-orange-600 rounded-full">待回款 🟠</span></td>
+</tr>
+<tr class="hover:bg-slate-50">
+<td class="px-4 py-4 font-bold text-slate-800">G15高速服务区改造</td>
+<td class="px-4 py-4 text-slate-500">HT-2026-002</td>
+<td class="px-4 py-4 text-right">¥1,280.0万</td>
+<td class="px-4 py-4 text-right">¥1,150.0万</td>
+<td class="px-4 py-4 text-right">¥600.0万</td>
+<td class="px-4 py-4 text-right font-bold text-green-600">¥800.0万</td>
+<td class="px-4 py-4 text-right font-bold text-orange-600">¥292.5万</td>
+<td class="px-4 py-4 text-right">¥57.5万</td>
+<td class="px-4 py-4 text-center text-slate-500">2027-06-15</td>
+<td class="px-4 py-4 text-center"><span class="px-2 py-0.5 bg-orange-100 text-orange-600 rounded-full">待回款 🟠</span></td>
+</tr>
+<tr class="hover:bg-slate-50">
+<td class="px-4 py-4 font-bold text-slate-800">XX城市广场广告牌</td>
+<td class="px-4 py-4 text-slate-500">HT-2026-003</td>
+<td class="px-4 py-4 text-right">¥86.0万</td>
+<td class="px-4 py-4 text-right">¥86.0万</td>
+<td class="px-4 py-4 text-right">¥86.0万</td>
+<td class="px-4 py-4 text-right font-bold text-green-600">¥86.0万</td>
+<td class="px-4 py-4 text-right font-bold text-slate-400">¥0</td>
+<td class="px-4 py-4 text-right">—</td>
+<td class="px-4 py-4 text-center text-slate-300">—</td>
+<td class="px-4 py-4 text-center"><span class="px-2 py-0.5 bg-green-100 text-green-600 rounded-full">已完结 ✅</span></td>
+</tr>
+<tr class="hover:bg-slate-50">
+<td class="px-4 py-4 font-bold text-slate-800">XX加油站罩棚改造</td>
+<td class="px-4 py-4 text-slate-500">HT-2026-004</td>
+<td class="px-4 py-4 text-right">¥320.0万</td>
+<td class="px-4 py-4 text-right">¥320.0万</td>
+<td class="px-4 py-4 text-right">¥320.0万</td>
+<td class="px-4 py-4 text-right font-bold text-green-600">¥280.0万</td>
+<td class="px-4 py-4 text-right font-bold text-blue-600">¥24.0万</td>
+<td class="px-4 py-4 text-right">¥16.0万</td>
+<td class="px-4 py-4 text-center text-slate-500">2027-03-20</td>
+<td class="px-4 py-4 text-center"><span class="px-2 py-0.5 bg-blue-100 text-blue-600 rounded-full">质保期内 🔵</span></td>
+</tr>
+<tr class="hover:bg-slate-50">
+<td class="px-4 py-4 font-bold text-slate-800">XX高速服务区标识</td>
+<td class="px-4 py-4 text-slate-500">HT-2026-005</td>
+<td class="px-4 py-4 text-right">¥156.0万</td>
+<td class="px-4 py-4 text-right">¥156.0万</td>
+<td class="px-4 py-4 text-right">¥120.0万</td>
+<td class="px-4 py-4 text-right font-bold text-green-600">¥100.0万</td>
+<td class="px-4 py-4 text-right font-bold text-orange-600">¥48.2万</td>
+<td class="px-4 py-4 text-right">¥7.8万</td>
+<td class="px-4 py-4 text-center text-slate-500">2027-05-10</td>
+<td class="px-4 py-4 text-center"><span class="px-2 py-0.5 bg-orange-100 text-orange-600 rounded-full">待回款 🟠</span></td>
+</tr>
+<tr class="hover:bg-slate-50">
+<td class="px-4 py-4 font-bold text-slate-800">XX石化加油站升级</td>
+<td class="px-4 py-4 text-slate-500">HT-2026-006</td>
+<td class="px-4 py-4 text-right">¥420.0万</td>
+<td class="px-4 py-4 text-right text-slate-300">—</td>
+<td class="px-4 py-4 text-right text-slate-300">—</td>
+<td class="px-4 py-4 text-right text-slate-300">—</td>
+<td class="px-4 py-4 text-right text-slate-300">—</td>
+<td class="px-4 py-4 text-right text-slate-300">—</td>
+<td class="px-4 py-4 text-center text-slate-300">—</td>
+<td class="px-4 py-4 text-center"><span class="px-2 py-0.5 bg-red-100 text-red-600 rounded-full">待结算 🔴</span></td>
+</tr>
+<tr class="hover:bg-slate-50">
+<td class="px-4 py-4 font-bold text-slate-800">XX商业中心导视系统</td>
+<td class="px-4 py-4 text-slate-500">HT-2026-007</td>
+<td class="px-4 py-4 text-right">¥68.0万</td>
+<td class="px-4 py-4 text-right">¥68.0万</td>
+<td class="px-4 py-4 text-right">¥68.0万</td>
+<td class="px-4 py-4 text-right font-bold text-green-600">¥55.0万</td>
+<td class="px-4 py-4 text-right font-bold text-orange-600">¥9.6万</td>
+<td class="px-4 py-4 text-right">¥3.4万</td>
+<td class="px-4 py-4 text-center text-slate-500">2027-02-28</td>
+<td class="px-4 py-4 text-center"><span class="px-2 py-0.5 bg-orange-100 text-orange-600 rounded-full">待回款 🟠</span></td>
+</tr>
+<tr class="hover:bg-slate-50">
+<td class="px-4 py-4 font-bold text-slate-800">XX服务区公共区域改造</td>
+<td class="px-4 py-4 text-slate-500">HT-2026-008</td>
+<td class="px-4 py-4 text-right">¥890.0万</td>
+<td class="px-4 py-4 text-right text-slate-300">—</td>
+<td class="px-4 py-4 text-right text-slate-300">—</td>
+<td class="px-4 py-4 text-right text-slate-300">—</td>
+<td class="px-4 py-4 text-right text-slate-300">—</td>
+<td class="px-4 py-4 text-right text-slate-300">—</td>
+<td class="px-4 py-4 text-center text-slate-300">—</td>
+<td class="px-4 py-4 text-center"><span class="px-2 py-0.5 bg-yellow-100 text-yellow-600 rounded-full">待开票 🟡</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</body>
+</html>

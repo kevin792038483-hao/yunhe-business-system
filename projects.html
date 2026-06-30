@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>项目总台 - 云荷企业项目经营管理系统</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        .sidebar-item.active { background-color: #2563eb; color: white; }
+        .sidebar-item:not(.active):hover { background-color: #334155; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-slate-100 flex h-screen overflow-hidden">
+<!-- 侧边栏 -->
+<aside class="w-60 bg-[#1e293b] text-slate-300 flex flex-col flex-none">
+<div class="p-6 flex items-center gap-3 text-white">
+<iconify-icon class="text-2xl text-blue-500" icon="lucide:cloud-lightning"></iconify-icon>
+<span class="font-bold text-lg tracking-tight">云荷经营管理</span>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="dashboard.html">
+<iconify-icon icon="lucide:layout-dashboard"></iconify-icon>
+<span>经营驾驶舱</span>
+</a>
+<a class="sidebar-item active flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="projects.html">
+<iconify-icon icon="lucide:folder-kanban"></iconify-icon>
+<span>项目总台</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="new-project.html">
+<iconify-icon icon="lucide:plus-circle"></iconify-icon>
+<span>新增项目</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="project-detail.html">
+<iconify-icon icon="lucide:file-text"></iconify-icon>
+<span>项目详情</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="ledger.html">
+<iconify-icon icon="lucide:receipt"></iconify-icon>
+<span>款项台账</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="documents.html">
+<iconify-icon icon="lucide:folder-open"></iconify-icon>
+<span>资料库</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="risks.html">
+<iconify-icon icon="lucide:alert-triangle"></iconify-icon>
+<span>风险提醒</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-700 mt-auto">
+<div class="text-xs text-slate-500">版本 v2.4.0</div>
+</div>
+</aside>
+<!-- 主内容区 -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- 顶部导航 -->
+<header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 flex-none shadow-sm">
+<div class="flex items-center flex-1">
+<div class="relative w-96">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+<iconify-icon icon="lucide:search"></iconify-icon>
+</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 border-none rounded-full text-sm focus:ring-2 focus:ring-blue-500 outline-none" placeholder="搜索项目、合同或资料..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative cursor-pointer">
+<iconify-icon class="text-xl text-slate-600" icon="lucide:bell"></iconify-icon>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right">
+<div class="text-sm font-medium text-slate-700 group-hover:text-blue-600 transition-colors">王管理</div>
+<div class="text-xs text-slate-500">经营部负责人</div>
+</div>
+<img alt="Admin Avatar" class="w-9 h-9 rounded-full border border-slate-200" src="https://modao.cc/agent-py/media/generated_images/2026-06-30/bc5945e1e80949f18d5b6d7b65238be4.jpg"/>
+</div>
+</div>
+</header>
+<!-- 内容区域 -->
+<div class="flex-1 overflow-y-auto p-6 space-y-4">
+<div class="flex justify-between items-center">
+<h1 class="text-2xl font-bold text-slate-800">项目总台</h1>
+<a class="px-4 py-2 bg-blue-600 text-white rounded-lg flex items-center gap-2 hover:bg-blue-700 transition-colors shadow-sm" href="new-project.html">
+<iconify-icon icon="lucide:plus"></iconify-icon>
+                    新建项目
+                </a>
+</div>
+<!-- 筛选栏 -->
+<div class="bg-white p-4 rounded-xl shadow-sm grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+<div class="space-y-1">
+<label class="text-xs text-slate-400">项目阶段</label>
+<select class="w-full text-sm border-slate-200 rounded focus:ring-blue-500 focus:border-blue-500">
+<option>全部</option>
+<option>意向</option>
+<option>施工中</option>
+<option>已竣工</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-xs text-slate-400">负责人</label>
+<select class="w-full text-sm border-slate-200 rounded focus:ring-blue-500 focus:border-blue-500">
+<option>全部</option>
+<option>张明</option>
+<option>李华</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-xs text-slate-400">客户</label>
+<select class="w-full text-sm border-slate-200 rounded focus:ring-blue-500 focus:border-blue-500">
+<option>全部</option>
+<option>中石化</option>
+<option>中石油</option>
+<option>高速集团</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-xs text-slate-400">风险状态</label>
+<select class="w-full text-sm border-slate-200 rounded focus:ring-blue-500 focus:border-blue-500">
+<option>全部</option>
+<option>正常</option>
+<option>黄色预警</option>
+<option>红色预警</option>
+</select>
+</div>
+<div class="space-y-1 lg:col-span-2">
+<label class="text-xs text-slate-400">项目名称/编号搜索</label>
+<div class="relative">
+<input class="w-full text-sm border-slate-200 rounded focus:ring-blue-500 focus:border-blue-500" placeholder="输入关键字..." type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400">
+<iconify-icon icon="lucide:search"></iconify-icon>
+</button>
+</div>
+</div>
+</div>
+<!-- 项目列表表格 -->
+<div class="bg-white rounded-xl shadow-sm overflow-hidden border border-slate-200">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm whitespace-nowrap">
+<thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+<tr>
+<th class="px-4 py-4 font-medium">编号</th>
+<th class="px-4 py-4 font-medium">项目名称</th>
+<th class="px-4 py-4 font-medium">客户</th>
+<th class="px-4 py-4 font-medium">类型</th>
+<th class="px-4 py-4 font-medium">负责人</th>
+<th class="px-4 py-4 font-medium text-right">合同金额</th>
+<th class="px-4 py-4 font-medium">财务状态</th>
+<th class="px-4 py-4 font-medium">风险状态</th>
+<th class="px-4 py-4 font-medium" width="120">进度</th>
+<th class="px-4 py-4 font-medium text-center">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-4 text-slate-500 font-mono">PRJ-2026-001</td>
+<td class="px-4 py-4 font-bold text-slate-700">XX加油站形象改造工程</td>
+<td class="px-4 py-4">中石化</td>
+<td class="px-4 py-4">加油站改造</td>
+<td class="px-4 py-4">张明</td>
+<td class="px-4 py-4 text-right font-semibold">¥580万</td>
+<td class="px-4 py-4"><span class="px-2 py-0.5 bg-orange-100 text-orange-600 rounded-full text-xs">待回款 🟠</span></td>
+<td class="px-4 py-4"><span class="text-red-500 flex items-center gap-1 font-medium"><iconify-icon icon="lucide:alert-circle"></iconify-icon>🔴 高风险</span></td>
+<td class="px-4 py-4">
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-blue-600 h-full w-[80%]"></div>
+</div>
+<span class="text-[10px] text-slate-400 mt-1">80%</span>
+</td>
+<td class="px-4 py-4 text-center">
+<a class="text-blue-600 hover:text-blue-800 font-medium" href="project-detail.html">查看</a>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-4 text-slate-500 font-mono">PRJ-2026-002</td>
+<td class="px-4 py-4 font-bold text-slate-700">G15高速服务区升级改造</td>
+<td class="px-4 py-4">高速集团</td>
+<td class="px-4 py-4">服务区改造</td>
+<td class="px-4 py-4">李华</td>
+<td class="px-4 py-4 text-right font-semibold">¥1,280万</td>
+<td class="px-4 py-4"><span class="px-2 py-0.5 bg-yellow-100 text-yellow-600 rounded-full text-xs">待开票 🟡</span></td>
+<td class="px-4 py-4"><span class="text-orange-500 flex items-center gap-1 font-medium"><iconify-icon icon="lucide:alert-triangle"></iconify-icon>🟡 黄色预警</span></td>
+<td class="px-4 py-4">
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-blue-600 h-full w-[60%]"></div>
+</div>
+<span class="text-[10px] text-slate-400 mt-1">60%</span>
+</td>
+<td class="px-4 py-4 text-center">
+<a class="text-blue-600 hover:text-blue-800 font-medium" href="project-detail.html">查看</a>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-4 text-slate-500 font-mono">PRJ-2026-003</td>
+<td class="px-4 py-4 font-bold text-slate-700">XX城市广场广告牌制作</td>
+<td class="px-4 py-4">城投集团</td>
+<td class="px-4 py-4">广告标识</td>
+<td class="px-4 py-4">王强</td>
+<td class="px-4 py-4 text-right font-semibold">¥86万</td>
+<td class="px-4 py-4"><span class="px-2 py-0.5 bg-green-100 text-green-600 rounded-full text-xs">已完结 ✅</span></td>
+<td class="px-4 py-4"><span class="text-green-500 flex items-center gap-1 font-medium"><iconify-icon icon="lucide:check-circle"></iconify-icon>正常</span></td>
+<td class="px-4 py-4">
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-green-600 h-full w-[100%]"></div>
+</div>
+<span class="text-[10px] text-slate-400 mt-1">100%</span>
+</td>
+<td class="px-4 py-4 text-center">
+<a class="text-blue-600 hover:text-blue-800 font-medium" href="project-detail.html">查看</a>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-4 text-slate-500 font-mono">PRJ-2026-004</td>
+<td class="px-4 py-4 font-bold text-slate-700">XX加油站罩棚及招牌改造</td>
+<td class="px-4 py-4">中石油</td>
+<td class="px-4 py-4">加油站改造</td>
+<td class="px-4 py-4">张明</td>
+<td class="px-4 py-4 text-right font-semibold">¥320万</td>
+<td class="px-4 py-4"><span class="px-2 py-0.5 bg-blue-100 text-blue-600 rounded-full text-xs">质保未到期 🔵</span></td>
+<td class="px-4 py-4"><span class="text-green-500 flex items-center gap-1 font-medium"><iconify-icon icon="lucide:check-circle"></iconify-icon>正常</span></td>
+<td class="px-4 py-4">
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-green-600 h-full w-[100%]"></div>
+</div>
+<span class="text-[10px] text-slate-400 mt-1">100%</span>
+</td>
+<td class="px-4 py-4 text-center">
+<a class="text-blue-600 hover:text-blue-800 font-medium" href="#">查看</a>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-4 text-slate-500 font-mono">PRJ-2026-005</td>
+<td class="px-4 py-4 font-bold text-slate-700">XX高速服务区标识系统</td>
+<td class="px-4 py-4">高速集团</td>
+<td class="px-4 py-4">广告标识</td>
+<td class="px-4 py-4">刘芳</td>
+<td class="px-4 py-4 text-right font-semibold">¥156万</td>
+<td class="px-4 py-4"><span class="px-2 py-0.5 bg-orange-100 text-orange-600 rounded-full text-xs">待回款 🟠</span></td>
+<td class="px-4 py-4"><span class="text-orange-500 flex items-center gap-1 font-medium"><iconify-icon icon="lucide:alert-triangle"></iconify-icon>🟡 黄色预警</span></td>
+<td class="px-4 py-4">
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-blue-600 h-full w-[75%]"></div>
+</div>
+<span class="text-[10px] text-slate-400 mt-1">75%</span>
+</td>
+<td class="px-4 py-4 text-center">
+<a class="text-blue-600 hover:text-blue-800 font-medium" href="#">查看</a>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-4 text-slate-500 font-mono">PRJ-2026-006</td>
+<td class="px-4 py-4 font-bold text-slate-700">XX石化加油站形象升级</td>
+<td class="px-4 py-4">中石化</td>
+<td class="px-4 py-4">加油站改造</td>
+<td class="px-4 py-4">李华</td>
+<td class="px-4 py-4 text-right font-semibold">¥420万</td>
+<td class="px-4 py-4"><span class="px-2 py-0.5 bg-red-100 text-red-600 rounded-full text-xs">待结算 🔴</span></td>
+<td class="px-4 py-4"><span class="text-green-500 flex items-center gap-1 font-medium"><iconify-icon icon="lucide:check-circle"></iconify-icon>正常</span></td>
+<td class="px-4 py-4">
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-blue-600 h-full w-[55%]"></div>
+</div>
+<span class="text-[10px] text-slate-400 mt-1">55%</span>
+</td>
+<td class="px-4 py-4 text-center">
+<a class="text-blue-600 hover:text-blue-800 font-medium" href="#">查看</a>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-4 text-slate-500 font-mono">PRJ-2026-007</td>
+<td class="px-4 py-4 font-bold text-slate-700">XX商业中心导视系统</td>
+<td class="px-4 py-4">城投集团</td>
+<td class="px-4 py-4">广告标识</td>
+<td class="px-4 py-4">王强</td>
+<td class="px-4 py-4 text-right font-semibold">¥68万</td>
+<td class="px-4 py-4"><span class="px-2 py-0.5 bg-orange-100 text-orange-600 rounded-full text-xs">待回款 🟠</span></td>
+<td class="px-4 py-4"><span class="text-green-500 flex items-center gap-1 font-medium"><iconify-icon icon="lucide:check-circle"></iconify-icon>正常</span></td>
+<td class="px-4 py-4">
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-blue-600 h-full w-[85%]"></div>
+</div>
+<span class="text-[10px] text-slate-400 mt-1">85%</span>
+</td>
+<td class="px-4 py-4 text-center">
+<a class="text-blue-600 hover:text-blue-800 font-medium" href="#">查看</a>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-4 text-slate-500 font-mono">PRJ-2026-008</td>
+<td class="px-4 py-4 font-bold text-slate-700">XX服务区公共区域改造</td>
+<td class="px-4 py-4">高速集团</td>
+<td class="px-4 py-4">服务区改造</td>
+<td class="px-4 py-4">刘芳</td>
+<td class="px-4 py-4 text-right font-semibold">¥890万</td>
+<td class="px-4 py-4"><span class="px-2 py-0.5 bg-yellow-100 text-yellow-600 rounded-full text-xs">待开票 🟡</span></td>
+<td class="px-4 py-4"><span class="text-red-500 flex items-center gap-1 font-medium"><iconify-icon icon="lucide:alert-circle"></iconify-icon>🔴 高风险</span></td>
+<td class="px-4 py-4">
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-blue-600 h-full w-[45%]"></div>
+</div>
+<span class="text-[10px] text-slate-400 mt-1">45%</span>
+</td>
+<td class="px-4 py-4 text-center">
+<a class="text-blue-600 hover:text-blue-800 font-medium" href="#">查看</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- 分页 -->
+<div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+<div class="text-xs text-slate-500">
+                        显示 1-8 / 共 26 条
+                    </div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 border border-slate-200 rounded text-xs text-slate-400 cursor-not-allowed">上一页</button>
+<button class="px-3 py-1 bg-white border border-slate-200 rounded text-xs text-blue-600 hover:bg-slate-50">1</button>
+<button class="px-3 py-1 border border-slate-200 rounded text-xs text-slate-600 hover:bg-slate-50">2</button>
+<button class="px-3 py-1 border border-slate-200 rounded text-xs text-slate-600 hover:bg-slate-50">3</button>
+<button class="px-3 py-1 border border-slate-200 rounded text-xs text-slate-600 hover:bg-slate-50">下一页</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body>
+</html>

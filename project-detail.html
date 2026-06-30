@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>项目详情 - 云荷企业项目经营管理系统</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        .sidebar-item.active { background-color: #2563eb; color: white; }
+        .sidebar-item:not(.active):hover { background-color: #334155; }
+        .step-active { color: #2563eb; }
+        .step-done { color: #22c55e; }
+        .step-todo { color: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-100 flex h-screen overflow-hidden">
+<!-- 侧边栏 -->
+<aside class="w-60 bg-[#1e293b] text-slate-300 flex flex-col flex-none">
+<div class="p-6 flex items-center gap-3 text-white">
+<iconify-icon class="text-2xl text-blue-500" icon="lucide:cloud-lightning"></iconify-icon>
+<span class="font-bold text-lg tracking-tight">云荷经营管理</span>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="dashboard.html">
+<iconify-icon icon="lucide:layout-dashboard"></iconify-icon>
+<span>经营驾驶舱</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="projects.html">
+<iconify-icon icon="lucide:folder-kanban"></iconify-icon>
+<span>项目总台</span>
+</a>
+<a class="sidebar-item active flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="project-detail.html">
+<iconify-icon icon="lucide:file-text"></iconify-icon>
+<span>项目详情</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="ledger.html">
+<iconify-icon icon="lucide:receipt"></iconify-icon>
+<span>款项台账</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="documents.html">
+<iconify-icon icon="lucide:folder-open"></iconify-icon>
+<span>资料库</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="risks.html">
+<iconify-icon icon="lucide:alert-triangle"></iconify-icon>
+<span>风险提醒</span>
+</a>
+</nav>
+</aside>
+<!-- 主内容区 -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- 顶部导航 -->
+<header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 flex-none shadow-sm">
+<div class="flex items-center gap-2 text-sm">
+<a class="text-slate-400 hover:text-blue-600 transition-colors" href="projects.html">项目总台</a>
+<iconify-icon class="text-slate-300" icon="lucide:chevron-right"></iconify-icon>
+<span class="text-slate-800 font-medium">XX加油站形象改造工程</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-4 py-2 border border-slate-200 rounded text-sm text-slate-600 hover:bg-slate-50">编辑信息</button>
+<button class="px-4 py-2 bg-blue-600 text-white rounded text-sm hover:bg-blue-700">资料上传</button>
+</div>
+</header>
+<!-- 内容区域 -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<div class="flex justify-between items-start">
+<div>
+<h1 class="text-2xl font-bold text-slate-800">项目详情 — XX加油站形象改造工程</h1>
+<div class="flex items-center gap-4 mt-2">
+<span class="text-sm px-2 py-0.5 bg-orange-100 text-orange-600 rounded">待回款 🟠</span>
+<span class="text-sm px-2 py-0.5 bg-red-100 text-red-600 rounded">🔴 高风险（进度滞后30天）</span>
+</div>
+</div>
+</div>
+<!-- 基础信息卡片 -->
+<div class="bg-white rounded-xl shadow-sm p-6 grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-12">
+<div>
+<p class="text-xs text-slate-400 mb-1">项目编号</p>
+<p class="text-sm font-semibold text-slate-700">PRJ-2026-001</p>
+</div>
+<div>
+<p class="text-xs text-slate-400 mb-1">客户名称</p>
+<p class="text-sm font-semibold text-slate-700">中石化</p>
+</div>
+<div>
+<p class="text-xs text-slate-400 mb-1">项目类型</p>
+<p class="text-sm font-semibold text-slate-700">加油站改造</p>
+</div>
+<div>
+<p class="text-xs text-slate-400 mb-1">负责人</p>
+<p class="text-sm font-semibold text-slate-700">张明</p>
+</div>
+<div>
+<p class="text-xs text-slate-400 mb-1">开工日期</p>
+<p class="text-sm font-semibold text-slate-700">2026-03-15</p>
+</div>
+<div>
+<p class="text-xs text-slate-400 mb-1">计划完工</p>
+<p class="text-sm font-semibold text-slate-700">2026-08-30</p>
+</div>
+</div>
+<!-- 金额汇总 -->
+<div class="bg-white rounded-xl shadow-sm overflow-hidden border border-slate-200">
+<div class="bg-slate-50 px-6 py-3 border-b border-slate-200">
+<h4 class="text-sm font-bold text-slate-700">资金汇总统计</h4>
+</div>
+<div class="p-6 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
+<div class="text-center">
+<p class="text-[10px] text-slate-400 mb-1">报价金额</p>
+<p class="text-base font-bold text-slate-700">¥520万</p>
+</div>
+<div class="text-center border-l border-slate-100">
+<p class="text-[10px] text-slate-400 mb-1">合同金额</p>
+<p class="text-base font-bold text-slate-700">¥580万</p>
+</div>
+<div class="text-center border-l border-slate-100">
+<p class="text-[10px] text-slate-400 mb-1">变更金额</p>
+<p class="text-base font-bold text-green-600">+¥35万</p>
+</div>
+<div class="text-center border-l border-slate-100">
+<p class="text-[10px] text-slate-400 mb-1 font-bold">结算金额</p>
+<p class="text-lg font-bold text-blue-600">¥615万</p>
+</div>
+<div class="text-center border-l border-slate-100">
+<p class="text-[10px] text-slate-400 mb-1">已开票</p>
+<p class="text-base font-bold text-slate-700">¥580万</p>
+</div>
+<div class="text-center border-l border-slate-100">
+<p class="text-[10px] text-slate-400 mb-1">已回款</p>
+<p class="text-base font-bold text-slate-700">¥420万</p>
+</div>
+<div class="text-center border-l border-slate-100">
+<p class="text-[10px] text-slate-400 mb-1 text-orange-600">未回款</p>
+<p class="text-base font-bold text-orange-600">¥166万</p>
+</div>
+<div class="text-center border-l border-slate-100">
+<p class="text-[10px] text-slate-400 mb-1">质保金</p>
+<p class="text-base font-bold text-slate-700">¥29万</p>
+</div>
+</div>
+</div>
+<!-- 项目进度（时间轴） -->
+<div class="bg-white rounded-xl shadow-sm p-6">
+<div class="flex justify-between items-center mb-10">
+<h4 class="text-sm font-bold text-slate-700">施工与流程进度</h4>
+<span class="text-sm text-blue-600 font-bold">80% 完成度</span>
+</div>
+<div class="relative px-4">
+<div class="absolute top-3.5 left-0 w-full h-0.5 bg-slate-100"></div>
+<div class="relative flex justify-between">
+<div class="flex flex-col items-center gap-2 group">
+<div class="w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center relative z-10 border-4 border-white"><iconify-icon icon="lucide:check"></iconify-icon></div>
+<span class="text-[10px] font-medium step-done">商机/招标</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center relative z-10 border-4 border-white"><iconify-icon icon="lucide:check"></iconify-icon></div>
+<span class="text-[10px] font-medium step-done">报价</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center relative z-10 border-4 border-white"><iconify-icon icon="lucide:check"></iconify-icon></div>
+<span class="text-[10px] font-medium step-done">合同</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center relative z-10 border-4 border-white"><iconify-icon icon="lucide:check"></iconify-icon></div>
+<span class="text-[10px] font-medium step-done text-center">采购/制作</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center relative z-10 border-4 border-white animate-pulse"><iconify-icon icon="lucide:loader"></iconify-icon></div>
+<span class="text-[10px] font-medium step-active text-center">施工/安装</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-slate-200 text-slate-400 flex items-center justify-center relative z-10 border-4 border-white"></div>
+<span class="text-[10px] font-medium step-todo">变更</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-slate-200 text-slate-400 flex items-center justify-center relative z-10 border-4 border-white"></div>
+<span class="text-[10px] font-medium step-todo">验收</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-slate-200 text-slate-400 flex items-center justify-center relative z-10 border-4 border-white"></div>
+<span class="text-[10px] font-medium step-todo">结算</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-slate-200 text-slate-400 flex items-center justify-center relative z-10 border-4 border-white"></div>
+<span class="text-[10px] font-medium step-todo">开票</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-slate-200 text-slate-400 flex items-center justify-center relative z-10 border-4 border-white"></div>
+<span class="text-[10px] font-medium step-todo">回款</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-slate-200 text-slate-400 flex items-center justify-center relative z-10 border-4 border-white"></div>
+<span class="text-[10px] font-medium step-todo">质保</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 资料与备注 -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- 资料状态表格 -->
+<div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+<div class="p-4 border-b border-slate-100">
+<h4 class="text-sm font-bold text-slate-700">项目核心资料库</h4>
+</div>
+<table class="w-full text-left text-sm">
+<thead class="bg-slate-50 text-slate-500">
+<tr>
+<th class="px-4 py-3 font-medium">资料类型</th>
+<th class="px-4 py-3 font-medium">状态</th>
+<th class="px-4 py-3 font-medium text-center">上传日期</th>
+<th class="px-4 py-3 font-medium text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr>
+<td class="px-4 py-3 font-medium">报价单</td>
+<td class="px-4 py-3 text-green-600 font-medium">✅ 已上传</td>
+<td class="px-4 py-3 text-slate-400 text-center">2026-02-20</td>
+<td class="px-4 py-3 text-right text-blue-600 hover:underline cursor-pointer">下载</td>
+</tr>
+<tr>
+<td class="px-4 py-3 font-medium">合同</td>
+<td class="px-4 py-3 text-green-600 font-medium">✅ 已上传</td>
+<td class="px-4 py-3 text-slate-400 text-center">2026-03-10</td>
+<td class="px-4 py-3 text-right text-blue-600 hover:underline cursor-pointer">下载</td>
+</tr>
+<tr>
+<td class="px-4 py-3 font-medium">变更单</td>
+<td class="px-4 py-3 text-green-600 font-medium">✅ 已上传</td>
+<td class="px-4 py-3 text-slate-400 text-center">2026-05-18</td>
+<td class="px-4 py-3 text-right text-blue-600 hover:underline cursor-pointer">下载</td>
+</tr>
+<tr class="bg-red-50">
+<td class="px-4 py-3 font-medium">验收单</td>
+<td class="px-4 py-3 text-red-600 font-bold">❌ 缺失</td>
+<td class="px-4 py-3 text-slate-400 text-center">—</td>
+<td class="px-4 py-3 text-right text-blue-600 font-bold cursor-pointer">立即上传</td>
+</tr>
+<tr>
+<td class="px-4 py-3 font-medium">发票</td>
+<td class="px-4 py-3 text-green-600 font-medium">✅ 已上传</td>
+<td class="px-4 py-3 text-slate-400 text-center">2026-06-01</td>
+<td class="px-4 py-3 text-right text-blue-600 hover:underline cursor-pointer">下载</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- 下一步与备注 -->
+<div class="space-y-6">
+<div class="bg-blue-600 rounded-xl shadow-lg p-6 text-white">
+<h4 class="font-bold flex items-center gap-2 mb-4">
+<iconify-icon icon="lucide:rocket"></iconify-icon>
+                            下一步动作建议
+                        </h4>
+<p class="text-sm leading-relaxed opacity-90">
+                            当前施工已接近尾声，由于验收单缺失，请务必在下周（7月5日前）督促现场经理办理验收手续，避免影响进度款回拨。
+                        </p>
+<button class="w-full mt-6 py-2 bg-white text-blue-600 rounded-lg text-sm font-bold shadow-sm hover:bg-blue-50">办理督办</button>
+</div>
+<div class="bg-white rounded-xl shadow-sm p-6 border border-slate-200">
+<h4 class="text-sm font-bold text-slate-700 mb-4">项目备注</h4>
+<div class="p-3 bg-slate-50 rounded text-xs text-slate-600 mb-4">
+<span class="font-bold text-slate-400">2026-06-15 张明：</span><br/>
+                            已联系客户下周安排验收，由于对方负责人出差，暂定于下周三上午。
+                        </div>
+<textarea class="w-full h-24 text-xs border-slate-200 rounded p-2 focus:ring-blue-500 focus:border-blue-500" placeholder="点击此处添加新备��..."></textarea>
+<button class="mt-2 text-xs px-3 py-1 bg-slate-800 text-white rounded">提交备注</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body>
+</html>

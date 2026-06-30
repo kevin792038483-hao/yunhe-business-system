@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>经营驾驶舱 - 云荷企业项目经营管理系统</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/echarts.min.js"></script>
+<style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        .sidebar-item.active { background-color: #2563eb; color: white; }
+        .sidebar-item:not(.active):hover { background-color: #334155; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-slate-100 flex h-screen overflow-hidden">
+<!-- 侧边栏 -->
+<aside class="w-60 bg-[#1e293b] text-slate-300 flex flex-col flex-none">
+<div class="p-6 flex items-center gap-3 text-white">
+<iconify-icon class="text-2xl text-blue-500" icon="lucide:cloud-lightning"></iconify-icon>
+<span class="font-bold text-lg tracking-tight">云荷经营管理</span>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="sidebar-item active flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="dashboard.html">
+<iconify-icon icon="lucide:layout-dashboard"></iconify-icon>
+<span>经营驾驶舱</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="projects.html">
+<iconify-icon icon="lucide:folder-kanban"></iconify-icon>
+<span>项目总台</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="new-project.html">
+<iconify-icon icon="lucide:plus-circle"></iconify-icon>
+<span>新增项目</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="project-detail.html">
+<iconify-icon icon="lucide:file-text"></iconify-icon>
+<span>项目详情</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="ledger.html">
+<iconify-icon icon="lucide:receipt"></iconify-icon>
+<span>款项台账</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="documents.html">
+<iconify-icon icon="lucide:folder-open"></iconify-icon>
+<span>资料库</span>
+</a>
+<a class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg transition-colors" href="risks.html">
+<iconify-icon icon="lucide:alert-triangle"></iconify-icon>
+<span>风险提醒</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-700 mt-auto">
+<div class="text-xs text-slate-500">版本 v2.4.0</div>
+</div>
+</aside>
+<!-- 主内容区 -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- 顶部导航 -->
+<header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 flex-none shadow-sm">
+<div class="flex items-center flex-1">
+<div class="relative w-96">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+<iconify-icon icon="lucide:search"></iconify-icon>
+</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 border-none rounded-full text-sm focus:ring-2 focus:ring-blue-500 outline-none" placeholder="搜索项目、合同或资料..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative cursor-pointer">
+<iconify-icon class="text-xl text-slate-600" icon="lucide:bell"></iconify-icon>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right">
+<div class="text-sm font-medium text-slate-700 group-hover:text-blue-600 transition-colors">王管理</div>
+<div class="text-xs text-slate-500">经营部负责人</div>
+</div>
+<img alt="Admin Avatar" class="w-9 h-9 rounded-full border border-slate-200" src="https://modao.cc/agent-py/media/generated_images/2026-06-30/bd870420c53b4beb955078ca9ef8d724.jpg"/>
+<iconify-icon class="text-slate-400" icon="lucide:chevron-down"></iconify-icon>
+</div>
+</div>
+</header>
+<!-- 内容区域滚动区 -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<div class="flex justify-between items-end">
+<div>
+<h1 class="text-2xl font-bold text-slate-800">经营驾驶舱</h1>
+<p class="text-slate-500 text-sm mt-1">数据统计截至：2026-06-30 00:19</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-white border border-slate-200 rounded text-sm text-slate-600 hover:bg-slate-50">导出报告</button>
+<button class="px-4 py-2 bg-blue-600 text-white rounded text-sm hover:bg-blue-700">更新数据</button>
+</div>
+</div>
+<!-- 概览卡片行 -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white p-5 rounded-xl border-l-4 border-blue-500 shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-500 text-sm">项目总数</p>
+<h3 class="text-2xl font-bold text-slate-800 mt-2">26</h3>
+</div>
+<div class="p-2 bg-blue-50 text-blue-500 rounded-lg">
+<iconify-icon class="text-xl" icon="lucide:folder-kanban"></iconify-icon>
+</div>
+</div>
+<div class="mt-4 flex items-center text-xs">
+<span class="text-green-500 font-medium flex items-center">
+<iconify-icon class="mr-1" icon="lucide:trending-up"></iconify-icon>3
+                        </span>
+<span class="text-slate-400 ml-2 text-[10px]">较上月环比</span>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border-l-4 border-orange-500 shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-500 text-sm">在建项目</p>
+<h3 class="text-2xl font-bold text-slate-800 mt-2">12</h3>
+</div>
+<div class="p-2 bg-orange-50 text-orange-500 rounded-lg">
+<iconify-icon class="text-xl" icon="lucide:construction"></iconify-icon>
+</div>
+</div>
+<div class="mt-4 flex items-center text-xs">
+<span class="text-red-500 font-medium flex items-center">
+<iconify-icon class="mr-1" icon="lucide:trending-down"></iconify-icon>1
+                        </span>
+<span class="text-slate-400 ml-2 text-[10px]">较上月环比</span>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border-l-4 border-red-500 shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-500 text-sm">总待回款</p>
+<h3 class="text-2xl font-bold text-slate-800 mt-2">¥1,286.5万</h3>
+</div>
+<div class="p-2 bg-red-50 text-red-500 rounded-lg">
+<iconify-icon class="text-xl" icon="lucide:banknote"></iconify-icon>
+</div>
+</div>
+<div class="mt-4 flex items-center text-xs">
+<span class="text-green-500 font-medium flex items-center">
+<iconify-icon class="mr-1" icon="lucide:trending-up"></iconify-icon>8.2%
+                        </span>
+<span class="text-slate-400 ml-2 text-[10px]">较上月环比</span>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border-l-4 border-purple-500 shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-500 text-sm">总待开票</p>
+<h3 class="text-2xl font-bold text-slate-800 mt-2">¥432.8万</h3>
+</div>
+<div class="p-2 bg-purple-50 text-purple-500 rounded-lg">
+<iconify-icon class="text-xl" icon="lucide:receipt"></iconify-icon>
+</div>
+</div>
+<div class="mt-4 flex items-center text-xs">
+<span class="text-green-500 font-medium flex items-center">
+<iconify-icon class="mr-1" icon="lucide:trending-up"></iconify-icon>2.1%
+                        </span>
+<span class="text-slate-400 ml-2 text-[10px]">较上月环比</span>
+</div>
+</div>
+</div>
+<!-- 资金与预警 -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- 资金汇总 -->
+<div class="lg:col-span-2 bg-white rounded-xl shadow-sm p-6">
+<div class="flex items-center justify-between mb-6">
+<h4 class="font-bold text-slate-800 flex items-center gap-2">
+<iconify-icon class="text-blue-500" icon="lucide:wallet"></iconify-icon>
+                            资金汇总
+                        </h4>
+<span class="text-xs text-slate-400">单位：万元</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+<div class="p-4 bg-slate-50 rounded-lg">
+<p class="text-xs text-slate-500 mb-1">合同总额</p>
+<p class="text-lg font-bold text-slate-700">5,836.2</p>
+</div>
+<div class="p-4 bg-slate-50 rounded-lg">
+<p class="text-xs text-slate-500 mb-1 text-green-600 font-medium">已回款</p>
+<p class="text-lg font-bold text-slate-700">3,502.8</p>
+</div>
+<div class="p-4 bg-slate-50 rounded-lg">
+<p class="text-xs text-slate-500 mb-1 text-orange-600 font-medium">未回款</p>
+<p class="text-lg font-bold text-slate-700">1,286.5</p>
+</div>
+<div class="p-4 bg-slate-50 rounded-lg">
+<p class="text-xs text-slate-500 mb-1 text-blue-600 font-medium">质保金</p>
+<p class="text-lg font-bold text-slate-700">347.9</p>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-slate-600">整体回款进度</span>
+<span class="font-bold text-blue-600">60%</span>
+</div>
+<div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+<div class="bg-blue-600 h-full w-[60%]"></div>
+</div>
+<p class="text-[10px] text-slate-400 mt-2">已回款 3,502.8 / 合计 5,836.2 万元</p>
+</div>
+</div>
+<!-- 风险摘要 -->
+<div class="bg-white rounded-xl shadow-sm p-6 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-bold text-slate-800 flex items-center gap-2">
+<iconify-icon class="text-red-500" icon="lucide:shield-alert"></iconify-icon>
+                            风险预警
+                        </h4>
+<a class="text-xs text-blue-600 hover:underline" href="risks.html">查看全部 →</a>
+</div>
+<div class="flex-1 space-y-4">
+<div class="flex gap-3 p-3 bg-red-50 rounded-lg border border-red-100">
+<span class="text-red-500 mt-0.5"><iconify-icon icon="lucide:alert-circle"></iconify-icon></span>
+<div class="text-xs leading-relaxed">
+<span class="font-bold text-red-700">高风险 (2个)</span>
+<p class="text-slate-600 mt-1">XX加油站形象改造项目进度滞后30天</p>
+</div>
+</div>
+<div class="flex gap-3 p-3 bg-orange-50 rounded-lg border border-orange-100">
+<span class="text-orange-500 mt-0.5"><iconify-icon icon="lucide:alert-triangle"></iconify-icon></span>
+<div class="text-xs leading-relaxed">
+<span class="font-bold text-orange-700">中风险 (3个)</span>
+<p class="text-slate-600 mt-1">XX广告牌制作成本超预算15.2%</p>
+</div>
+</div>
+<div class="flex gap-3 p-3 bg-orange-50 rounded-lg border border-orange-100">
+<span class="text-orange-500 mt-0.5"><iconify-icon icon="lucide:alert-triangle"></iconify-icon></span>
+<div class="text-xs leading-relaxed">
+<span class="font-bold text-orange-700">中风险 (1个)</span>
+<p class="text-slate-600 mt-1">XX服务区项目结算流程逾期45天</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 图表第一行 -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="bg-white rounded-xl shadow-sm p-6">
+<h4 class="font-bold text-slate-800 mb-4 text-sm">项目分布（按类型）</h4>
+<div class="h-56" id="typeChart"></div>
+</div>
+<div class="bg-white rounded-xl shadow-sm p-6">
+<h4 class="font-bold text-slate-800 mb-4 text-sm">近6个月回款趋势</h4>
+<div class="h-56" id="trendChart"></div>
+</div>
+<div class="bg-white rounded-xl shadow-sm p-6">
+<h4 class="font-bold text-slate-800 mb-4 text-sm">项目财务状态分布</h4>
+<div class="h-56" id="statusChart"></div>
+</div>
+</div>
+<!-- 底部行 -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- 回款计划 -->
+<div class="lg:col-span-2 bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="p-4 border-b border-slate-100 flex justify-between items-center">
+<h4 class="font-bold text-slate-800 text-sm">近期回款计划</h4>
+<button class="text-xs text-blue-600 hover:bg-blue-50 px-2 py-1 rounded">详情</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead class="bg-slate-50 text-slate-500">
+<tr>
+<th class="px-4 py-3 font-medium">项目名称</th>
+<th class="px-4 py-3 font-medium">回款阶段</th>
+<th class="px-4 py-3 font-medium">金额</th>
+<th class="px-4 py-3 font-medium">预计日期</th>
+<th class="px-4 py-3 font-medium">状态</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50">
+<td class="px-4 py-3 font-medium">XX加油站形象改造</td>
+<td class="px-4 py-3 text-slate-500">进度款</td>
+<td class="px-4 py-3 font-semibold">¥180万</td>
+<td class="px-4 py-3 text-slate-500">2026-07-15</td>
+<td class="px-4 py-3"><span class="px-2 py-1 bg-orange-100 text-orange-600 rounded-full text-[10px]">即将到期</span></td>
+</tr>
+<tr class="hover:bg-slate-50">
+<td class="px-4 py-3 font-medium">XX高速服务区改造</td>
+<td class="px-4 py-3 text-slate-500">验收款</td>
+<td class="px-4 py-3 font-semibold">¥320万</td>
+<td class="px-4 py-3 text-slate-500">2026-07-28</td>
+<td class="px-4 py-3"><span class="px-2 py-1 bg-green-100 text-green-600 rounded-full text-[10px]">正常</span></td>
+</tr>
+<tr class="hover:bg-slate-50">
+<td class="px-4 py-3 font-medium">XX广告牌制作安装</td>
+<td class="px-4 py-3 text-slate-500">尾款</td>
+<td class="px-4 py-3 font-semibold">¥45万</td>
+<td class="px-4 py-3 text-slate-500">2026-08-05</td>
+<td class="px-4 py-3"><span class="px-2 py-1 bg-green-100 text-green-600 rounded-full text-[10px]">正常</span></td>
+</tr>
+<tr class="hover:bg-slate-50">
+<td class="px-4 py-3 font-medium">XX加油站罩棚改造</td>
+<td class="px-4 py-3 text-slate-500">质保金</td>
+<td class="px-4 py-3 font-semibold">¥28万</td>
+<td class="px-4 py-3 text-slate-500">2026-08-20</td>
+<td class="px-4 py-3"><span class="px-2 py-1 bg-green-100 text-green-600 rounded-full text-[10px]">正常</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- 我的待办 -->
+<div class="bg-white rounded-xl shadow-sm flex flex-col">
+<div class="p-4 border-b border-slate-100 flex justify-between items-center">
+<h4 class="font-bold text-slate-800 text-sm">我的待办</h4>
+<span class="px-2 py-0.5 bg-blue-100 text-blue-600 text-[10px] rounded-full font-bold">4</span>
+</div>
+<div class="p-2 flex-1">
+<div class="space-y-1">
+<div class="flex items-center gap-3 p-3 hover:bg-slate-50 rounded-lg cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center flex-none">
+<iconify-icon icon="lucide:check-square"></iconify-icon>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-medium text-slate-700 truncate">XX项目结算单待审核</p>
+<p class="text-[10px] text-slate-400 mt-0.5">来源：项目管理系统 · 2小时前</p>
+</div>
+<iconify-icon class="text-slate-300 group-hover:text-blue-500 transition-colors" icon="lucide:chevron-right"></iconify-icon>
+</div>
+<div class="flex items-center gap-3 p-3 hover:bg-slate-50 rounded-lg cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center flex-none">
+<iconify-icon icon="lucide:check-square"></iconify-icon>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-medium text-slate-700 truncate">XX项目变更单待审核</p>
+<p class="text-[10px] text-slate-400 mt-0.5">来源：商务部 · 5小时前</p>
+</div>
+<iconify-icon class="text-slate-300 group-hover:text-blue-500 transition-colors" icon="lucide:chevron-right"></iconify-icon>
+</div>
+<div class="flex items-center gap-3 p-3 hover:bg-slate-50 rounded-lg cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-orange-50 text-orange-500 flex items-center justify-center flex-none">
+<iconify-icon icon="lucide:info"></iconify-icon>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-medium text-slate-700 truncate">XX项目资料缺失（验收单）</p>
+<p class="text-[10px] text-slate-400 mt-0.5">提醒：请及时补录资料 · 昨日</p>
+</div>
+<iconify-icon class="text-slate-300 group-hover:text-blue-500 transition-colors" icon="lucide:chevron-right"></iconify-icon>
+</div>
+<div class="flex items-center gap-3 p-3 hover:bg-slate-50 rounded-lg cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-orange-50 text-orange-500 flex items-center justify-center flex-none">
+<iconify-icon icon="lucide:calendar-clock"></iconify-icon>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-medium text-slate-700 truncate">XX项目质保金即将到期</p>
+<p class="text-[10px] text-slate-400 mt-0.5">合同：HT-2025-008 · 2026-07-10</p>
+</div>
+<iconify-icon class="text-slate-300 group-hover:text-blue-500 transition-colors" icon="lucide:chevron-right"></iconify-icon>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 项目分布图
+            const typeChart = echarts.init(document.getElementById('typeChart'));
+            typeChart.setOption({
+                tooltip: { trigger: 'item' },
+                legend: { bottom: '0', icon: 'circle', itemWidth: 8, itemHeight: 8, textStyle: { fontSize: 10 } },
+                series: [{
+                    name: '项目类型',
+                    type: 'pie',
+                    radius: ['40%', '70%'],
+                    avoidLabelOverlap: false,
+                    itemStyle: { borderRadius: 4, borderColor: '#fff', borderWidth: 2 },
+                    label: { show: false },
+                    emphasis: { label: { show: true, fontSize: 12, fontWeight: 'bold' } },
+                    data: [
+                        { value: 45, name: '广告标识', itemStyle: { color: '#2563eb' } },
+                        { value: 30, name: '加油站改造', itemStyle: { color: '#f97316' } },
+                        { value: 25, name: '服务区改造', itemStyle: { color: '#22c55e' } }
+                    ]
+                }]
+            });
+
+            // 回款趋势图
+            const trendChart = echarts.init(document.getElementById('trendChart'));
+            trendChart.setOption({
+                grid: { top: '10%', bottom: '15%', left: '12%', right: '5%' },
+                xAxis: { 
+                    type: 'category', 
+                    data: ['1月', '2月', '3月', '4月', '5月', '6月'],
+                    axisTick: { show: false },
+                    axisLine: { lineStyle: { color: '#f1f5f9' } },
+                    axisLabel: { color: '#64748b', fontSize: 10 }
+                },
+                yAxis: { 
+                    type: 'value',
+                    splitLine: { lineStyle: { color: '#f1f5f9' } },
+                    axisLabel: { color: '#64748b', fontSize: 10 }
+                },
+                series: [{
+                    data: [320, 480, 560, 420, 680, 520],
+                    type: 'bar',
+                    barWidth: '40%',
+                    itemStyle: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            { offset: 0, color: '#3b82f6' },
+                            { offset: 1, color: '#2563eb' }
+                        ]),
+                        borderRadius: [4, 4, 0, 0]
+                    }
+                }]
+            });
+
+            // 财务状态图
+            const statusChart = echarts.init(document.getElementById('statusChart'));
+            statusChart.setOption({
+                grid: { top: '10%', bottom: '15%', left: '12%', right: '5%' },
+                xAxis: { 
+                    type: 'value',
+                    splitLine: { lineStyle: { color: '#f1f5f9' } },
+                    axisLabel: { color: '#64748b', fontSize: 10 }
+                },
+                yAxis: { 
+                    type: 'category', 
+                    data: ['待结算', '待开票', '待回款', '质保未到', '已完结'],
+                    axisTick: { show: false },
+                    axisLine: { lineStyle: { color: '#f1f5f9' } },
+                    axisLabel: { color: '#64748b', fontSize: 10 }
+                },
+                series: [{
+                    data: [3, 5, 8, 6, 4],
+                    type: 'bar',
+                    itemStyle: { color: '#6366f1', borderRadius: [0, 4, 4, 0] }
+                }]
+            });
+
+            window.addEventListener('resize', () => {
+                typeChart.resize();
+                trendChart.resize();
+                statusChart.resize();
+            });
+        });
+    </script>
+</body>
+</html>
